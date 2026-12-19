@@ -1,49 +1,49 @@
 # Number Guessing Game
 
-A simple Python guessing game where the computer picks a random number and gives you hints ("Too High" or "Too Low") until you guess it or run out of tries.
+A simple Python guessing game where the computer picks a random number and gives you hints until you guess it or run out of tries.
 
-## Difficulty Levels
-
-- **Easy:** 1 to 50 (10 tries)
-- **Medium:** 1 to 100 (7 tries)
-- **Hard:** 1 to 500 (10 tries)
-
-## How to Run
-
-Make sure you have Python installed, then run:
-
-```bash
-python number_guessing_game.py
+## How to run it
+Requirements: Python 3.10 or newer.
+```
+python guess.py
 ```
 
-## Sample Game
+## How to play
+- Pick a difficulty: `easy` (1 to 50, 10 tries), `medium` (1 to 100, 7 tries), or `hard` (1 to 500, 10 tries).
+- Type a number in that range. Letters, blank input, or numbers outside the range won't crash the game or waste a try.
 
-```text
+## Tests
+```
+python -m unittest -v
+```
+```
+Ran 6 tests in 0.001s
+
+OK
+```
+
+## Sample game
+```
 Welcome to the Number Guessing Game!
-Pick a difficulty:
-1. Easy (1 to 50, 10 tries)
-2. Medium (1 to 100, 7 tries)
-3. Hard (1 to 500, 10 tries)
-Enter 1, 2, or 3: 2
 
-Okay, Medium mode! I'm thinking of a number between 1 and 100.
-You have 7 tries to guess it.
-
-Guess (1-100): hello
-That's not a number. Please type digits only.
-Guess (1-100): 
-You didn't type anything. Try entering a number.
-Guess (1-100): 50
+Available levels:
+  easy: 1-50 (10 attempts)
+  medium: 1-100 (7 attempts)
+  hard: 1-500 (10 attempts)
+Choose a level: medium
+Guess a number from 1 to 100: 50
 Too Low
-Tries left: 6
-
-Guess (1-100): 80
+Guess a number from 1 to 100: 75
 Too High
-Tries left: 5
-
-Guess (1-100): 64
-Nice! You got it in 3 attempts. The number was 64.
-
+Guess a number from 1 to 100: 63
+Too Low
+Guess a number from 1 to 100: 69
+Correct!
+You got it in 4 attempts!
 Play again? (y/n): n
 Thanks for playing!
 ```
+
+## What I learned
+- How to break a program into smaller functions so it's easier to test
+- Using try/except around `int()` so bad input doesn't crash the game

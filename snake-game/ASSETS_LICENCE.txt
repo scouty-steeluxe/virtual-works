@@ -1,0 +1,3 @@
+Snake sprites (head.png, body.png, food.png, grass.png) and sounds (start.wav, eat.wav, game_over.wav)
+were made by VirtualWorks for this internship. You may use, change and publish them in this project and in
+your portfolio. Credit is welcome but not required.

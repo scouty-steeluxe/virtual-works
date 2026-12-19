@@ -1,146 +1,136 @@
-import random
+"""Snake (pygame).
+
+    python -m pip install pygame
+    python snake_game.py
+Controls: arrow keys to steer, R to play again after a game over, Esc to quit.
+"""
 import sys
+from pathlib import Path
+
 import pygame
 
-# Grid and window settings
-CELL_SIZE = 20
-GRID_WIDTH = 30
-GRID_HEIGHT = 20
-SCREEN_WIDTH = CELL_SIZE * GRID_WIDTH
-SCREEN_HEIGHT = CELL_SIZE * GRID_HEIGHT
-FPS = 10
+import snake_logic as sl
 
-BLACK = (20, 20, 20)
-GREEN = (50, 200, 80)
-DARK_GREEN = (35, 150, 60)
-RED = (220, 60, 60)
-WHITE = (240, 240, 240)
-
-UP = (0, -1)
-DOWN = (0, 1)
-LEFT = (-1, 0)
-RIGHT = (1, 0)
-
-OPPOSITE = {
-    UP: DOWN,
-    DOWN: UP,
-    LEFT: RIGHT,
-    RIGHT: LEFT,
-}
+CELL = 32          # the sprites are 32 x 32
+FPS = 10           # moves per second: lower is easier
+HERE = Path(__file__).parent
+COLOURS = {"bg": (36, 46, 34), "snake": (88, 204, 2), "head": (46, 125, 0), "food": (229, 57, 53), "text": (240, 240, 240)}
+HEAD_ANGLES = {sl.RIGHT: 0, sl.UP: 90, sl.LEFT: 180, sl.DOWN: -90}
 
 
-def random_food(snake):
-    free_cells = [
-        (x, y)
-        for x in range(GRID_WIDTH)
-        for y in range(GRID_HEIGHT)
-        if (x, y) not in snake
-    ]
-    return random.choice(free_cells)
+def load_image(name):
+    """Loads sprites/<name>, or returns None if it is missing (then draw coloured squares instead)."""
+    try:
+        return pygame.image.load(str(HERE / "sprites" / name)).convert_alpha()
+    except (pygame.error, FileNotFoundError):
+        return None
+
+
+def load_sound(name):
+    """Loads sounds/<name>, or returns None (for example on a computer without sound)."""
+    try:
+        return pygame.mixer.Sound(str(HERE / "sounds" / name))
+    except (pygame.error, FileNotFoundError):
+        return None
+
+
+def draw_text(screen, font, text, centre):
+    img = font.render(text, True, COLOURS["text"])
+    screen.blit(img, img.get_rect(center=centre))
 
 
 def main():
     pygame.init()
-    screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
-    pygame.display.set_caption("Snake Game")
+    screen = pygame.display.set_mode((sl.GRID_W * CELL, sl.GRID_H * CELL))
+    pygame.display.set_caption("Snake")
     clock = pygame.time.Clock()
-    font = pygame.font.SysFont(None, 30)
-    big_font = pygame.font.SysFont(None, 48)
+    font = pygame.font.SysFont(None, 36)
+    images = {name: load_image(name + ".png") for name in ("head", "body", "food", "grass")}
+    sounds = {name: load_sound(name + ".wav") for name in ("start", "eat", "game_over")}
 
-    def reset_game():
-        start_x = GRID_WIDTH // 2
-        start_y = GRID_HEIGHT // 2
-        snake = [(start_x, start_y), (start_x - 1, start_y), (start_x - 2, start_y)]
-        direction = RIGHT
-        food = random_food(snake)
-        return snake, direction, food, 0, False
-
-    snake, direction, food, score, game_over = reset_game()
+    snake = sl.new_snake()
+    direction = sl.RIGHT
+    food = sl.place_food(snake)
+    score = 0
+    game_over = False
+    if sounds["start"]:
+        sounds["start"].play()
 
     while True:
-        next_direction = direction
-
+        # 1. events
+        wanted = direction
         for event in pygame.event.get():
-            if event.type == pygame.QUIT:
+            if event.type == pygame.QUIT or (event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE):
                 pygame.quit()
                 sys.exit()
-
             if event.type == pygame.KEYDOWN:
                 if game_over:
                     if event.key == pygame.K_r:
-                        snake, direction, food, score, game_over = reset_game()
-                        next_direction = direction
-                    elif event.key in (pygame.K_q, pygame.K_ESCAPE):
-                        pygame.quit()
-                        sys.exit()
+                        snake = sl.new_snake()
+                        direction = sl.RIGHT
+                        wanted = direction
+                        food = sl.place_food(snake)
+                        score = 0
+                        game_over = False
+                        if sounds["start"]:
+                            sounds["start"].play()
                 else:
-                    if event.key == pygame.K_UP and direction != OPPOSITE[UP]:
-                        next_direction = UP
-                    elif event.key == pygame.K_DOWN and direction != OPPOSITE[DOWN]:
-                        next_direction = DOWN
-                    elif event.key == pygame.K_LEFT and direction != OPPOSITE[LEFT]:
-                        next_direction = LEFT
-                    elif event.key == pygame.K_RIGHT and direction != OPPOSITE[RIGHT]:
-                        next_direction = RIGHT
+                    if event.key == pygame.K_UP:
+                        wanted = sl.UP
+                    elif event.key == pygame.K_DOWN:
+                        wanted = sl.DOWN
+                    elif event.key == pygame.K_LEFT:
+                        wanted = sl.LEFT
+                    elif event.key == pygame.K_RIGHT:
+                        wanted = sl.RIGHT
 
+        # 2. update
         if not game_over:
-            direction = next_direction
-            head_x, head_y = snake[0]
-            dx, dy = direction
-            new_head = (head_x + dx, head_y + dy)
-
-            # Check wall or self collision
-            hit_wall = (
-                new_head[0] < 0
-                or new_head[0] >= GRID_WIDTH
-                or new_head[1] < 0
-                or new_head[1] >= GRID_HEIGHT
-            )
-            if hit_wall or new_head in snake:
+            direction = sl.change_direction(direction, wanted)
+            snake, ate, dead = sl.step(snake, direction, food)
+            if dead:
                 game_over = True
+                if sounds["game_over"]:
+                    sounds["game_over"].play()
+            elif ate:
+                score += 1
+                food = sl.place_food(snake)
+                if sounds["eat"]:
+                    sounds["eat"].play()
+
+        # 3. draw
+        screen.fill(COLOURS["bg"])
+        if images["grass"]:
+            for gx in range(sl.GRID_W):
+                for gy in range(sl.GRID_H):
+                    screen.blit(images["grass"], (gx * CELL, gy * CELL))
+
+        if food is not None:
+            fx, fy = food
+            if images["food"]:
+                screen.blit(images["food"], (fx * CELL, fy * CELL))
             else:
-                snake.insert(0, new_head)
-                if new_head == food:
-                    score += 1
-                    food = random_food(snake)
-                else:
-                    snake.pop()
+                pygame.draw.rect(screen, COLOURS["food"], (fx * CELL, fy * CELL, CELL, CELL))
 
-        # Draw everything
-        screen.fill(BLACK)
-
-        # Food
-        fx, fy = food
-        pygame.draw.rect(
-            screen, RED, (fx * CELL_SIZE, fy * CELL_SIZE, CELL_SIZE, CELL_SIZE)
-        )
-
-        # Snake
         for i, (sx, sy) in enumerate(snake):
-            color = GREEN if i == 0 else DARK_GREEN
-            pygame.draw.rect(
-                screen, color, (sx * CELL_SIZE, sy * CELL_SIZE, CELL_SIZE, CELL_SIZE)
-            )
+            if i == 0:
+                if images["head"]:
+                    rotated = pygame.transform.rotate(images["head"], HEAD_ANGLES[direction])
+                    screen.blit(rotated, (sx * CELL, sy * CELL))
+                else:
+                    pygame.draw.rect(screen, COLOURS["head"], (sx * CELL, sy * CELL, CELL, CELL))
+            else:
+                if images["body"]:
+                    screen.blit(images["body"], (sx * CELL, sy * CELL))
+                else:
+                    pygame.draw.rect(screen, COLOURS["snake"], (sx * CELL, sy * CELL, CELL, CELL))
 
-        # Score
-        score_text = font.render(f"Score: {score}", True, WHITE)
-        screen.blit(score_text, (10, 10))
-
+        draw_text(screen, font, f"Score: {score}", (screen.get_width() // 2, 20))
         if game_over:
-            over_text = big_font.render("Game Over!", True, RED)
-            info_text = font.render(
-                f"Final Score: {score}  |  Press R to Restart or Q to Quit", True, WHITE
-            )
-            screen.blit(
-                over_text,
-                over_text.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 - 20)),
-            )
-            screen.blit(
-                info_text,
-                info_text.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 + 20)),
-            )
-
+            draw_text(screen, font, "Game over! Press R to play again", (screen.get_width() // 2, screen.get_height() // 2))
         pygame.display.flip()
+
+        # 4. wait, so the game runs at FPS frames per second
         clock.tick(FPS)
 
 
