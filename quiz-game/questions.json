@@ -1,0 +1,197 @@
+[
+  {
+    "question": "Which language is used to build this quiz game?",
+    "options": ["Java", "Python", "C++", "Ruby"],
+    "answer": "Python"
+  },
+  {
+    "question": "What does CPU stand for?",
+    "options": [
+      "Central Processing Unit",
+      "Computer Personal Unit",
+      "Central Program Utility",
+      "Core Processing User"
+    ],
+    "answer": "Central Processing Unit"
+  },
+  {
+    "question": "How many bits are in a byte?",
+    "options": ["4", "8", "16", "32"],
+    "answer": "8"
+  },
+  {
+    "question": "Which planet is known as the Red Planet?",
+    "options": ["Venus", "Jupiter", "Mars", "Saturn"],
+    "answer": "Mars"
+  },
+  {
+    "question": "What is the value of 12 * 8?",
+    "options": ["84", "92", "96", "108"],
+    "answer": "96"
+  },
+  {
+    "question": "Which keyword is used to define a function in Python?",
+    "options": ["func", "def", "function", "define"],
+    "answer": "def"
+  },
+  {
+    "question": "What is the largest ocean on Earth?",
+    "options": ["Atlantic Ocean", "Indian Ocean", "Pacific Ocean", "Arctic Ocean"],
+    "answer": "Pacific Ocean"
+  },
+  {
+    "question": "Which data structure uses key-value pairs in Python?",
+    "options": ["list", "tuple", "dictionary", "set"],
+    "answer": "dictionary"
+  },
+  {
+    "question": "What does HTTP stand for?",
+    "options": [
+      "HyperText Transfer Protocol",
+      "High Tech Transfer Process",
+      "HyperText Tracking Program",
+      "Home Tool Transfer Protocol"
+    ],
+    "answer": "HyperText Transfer Protocol"
+  },
+  {
+    "question": "Which year did the first iPhone come out?",
+    "options": ["2005", "2007", "2009", "2010"],
+    "answer": "2007"
+  },
+  {
+    "question": "What does RAM stand for?",
+    "options": [
+      "Random Access Memory",
+      "Readily Available Memory",
+      "Run All Memory",
+      "Remote Access Module"
+    ],
+    "answer": "Random Access Memory"
+  },
+  {
+    "question": "Which symbol is used for single-line comments in Python?",
+    "options": ["//", "#", "--", "/*"],
+    "answer": "#"
+  },
+  {
+    "question": "What is the capital city of Japan?",
+    "options": ["Osaka", "Kyoto", "Tokyo", "Nagoya"],
+    "answer": "Tokyo"
+  },
+  {
+    "question": "Which gas do plants absorb from the atmosphere for photosynthesis?",
+    "options": ["Oxygen", "Nitrogen", "Carbon Dioxide", "Hydrogen"],
+    "answer": "Carbon Dioxide"
+  },
+  {
+    "question": "What is the square root of 144?",
+    "options": ["10", "11", "12", "14"],
+    "answer": "12"
+  },
+  {
+    "question": "Which Python function returns the number of items in a list?",
+    "options": ["size()", "count()", "len()", "length()"],
+    "answer": "len()"
+  },
+  {
+    "question": "Which continent has the most countries?",
+    "options": ["Asia", "Europe", "Africa", "South America"],
+    "answer": "Africa"
+  },
+  {
+    "question": "What does HTML stand for?",
+    "options": [
+      "HyperText Markup Language",
+      "HighText Machine Language",
+      "Hyperlink Text Management Language",
+      "Home Tool Markup Language"
+    ],
+    "answer": "HyperText Markup Language"
+  },
+  {
+    "question": "How many degrees are in a right angle?",
+    "options": ["45", "90", "120", "180"],
+    "answer": "90"
+  },
+  {
+    "question": "Which planet is closest to the Sun?",
+    "options": ["Venus", "Earth", "Mercury", "Mars"],
+    "answer": "Mercury"
+  },
+  {
+    "question": "In Python, what is the index of the first element in a list?",
+    "options": ["0", "1", "-1", "2"],
+    "answer": "0"
+  },
+  {
+    "question": "Which animal is the largest mammal on Earth?",
+    "options": ["African Elephant", "Blue Whale", "Giraffe", "Polar Bear"],
+    "answer": "Blue Whale"
+  },
+  {
+    "question": "What is the chemical symbol for water?",
+    "options": ["O2", "CO2", "H2O", "NaCl"],
+    "answer": "H2O"
+  },
+  {
+    "question": "Which Git command sends local commits to a remote repository?",
+    "options": ["git pull", "git clone", "git push", "git status"],
+    "answer": "git push"
+  },
+  {
+    "question": "How many players are on a standard soccer team on the field?",
+    "options": ["9", "10", "11", "12"],
+    "answer": "11"
+  },
+  {
+    "question": "Which Python module is commonly used to generate random numbers?",
+    "options": ["math", "random", "os", "sys"],
+    "answer": "random"
+  },
+  {
+    "question": "What is the hardest natural substance on Earth?",
+    "options": ["Gold", "Iron", "Diamond", "Quartz"],
+    "answer": "Diamond"
+  },
+  {
+    "question": "Which country invented the game of chess?",
+    "options": ["China", "India", "Greece", "Egypt"],
+    "answer": "India"
+  },
+  {
+    "question": "What is 15% of 200?",
+    "options": ["20", "25", "30", "35"],
+    "answer": "30"
+  },
+  {
+    "question": "Which key on a keyboard is commonly used to refresh a web page?",
+    "options": ["F1", "F5", "F8", "F12"],
+    "answer": "F5"
+  },
+  {
+    "question": "In Python, which keyword is used to exit a loop early?",
+    "options": ["stop", "exit", "break", "skip"],
+    "answer": "break"
+  },
+  {
+    "question": "How many days are in a leap year?",
+    "options": ["364", "365", "366", "367"],
+    "answer": "366"
+  },
+  {
+    "question": "Which famous scientist developed the theory of relativity?",
+    "options": ["Isaac Newton", "Albert Einstein", "Galileo Galilei", "Nikola Tesla"],
+    "answer": "Albert Einstein"
+  },
+  {
+    "question": "What file extension is used for Python source files?",
+    "options": [".pt", ".py", ".pyt", ".python"],
+    "answer": ".py"
+  },
+  {
+    "question": "Which organ pumps blood through the human body?",
+    "options": ["Lungs", "Brain", "Heart", "Liver"],
+    "answer": "Heart"
+  }
+]
