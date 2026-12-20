@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Register for Nexus '26 — Annual Campus Tech Symposium. Accessible registration form with live validation.">
+  <title>Nexus &apos;26 — College Event Registration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#registration-form">Skip to registration form</a>
+
+  <header class="page-header">
+    <div class="container">
+      <p class="event-badge">Annual Campus Tech Symposium &bull; Oct 24, 2026</p>
+      <h1>Nexus &apos;26 Event Registration</h1>
+      <p class="header-subtitle">
+        Reserve your seat for hands-on engineering workshops, live code reviews, and campus lightning talks.
+        Fields marked with <span class="required-star" aria-hidden="true">*</span><span class="sr-only">an asterisk</span> are required.
+      </p>
+    </div>
+  </header>
+
+  <main class="container main-wrap">
+    <!-- Registration Form Card -->
+    <section id="form-section" class="card" aria-labelledby="form-heading">
+      <div class="card-header">
+        <h2 id="form-heading">Attendee Details</h2>
+        <p class="card-note">All confirmation details will be displayed immediately after submission.</p>
+      </div>
+
+      <!-- Live Error Summary Banner (hidden until validation fails on submit) -->
+      <div id="error-summary" class="error-summary" role="alert" aria-live="assertive" tabindex="-1" hidden>
+        <div class="status-row">
+          <svg class="status-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path fill="currentColor" d="M12 2L1 21h22L12 2zm1 15h-2v-2h2v2zm0-4h-2v-4h2v4z"/>
+          </svg>
+          <div>
+            <strong>Please fix the highlighted fields below:</strong>
+            <span id="error-summary-count"></span>
+          </div>
+        </div>
+      </div>
+
+      <form id="registration-form" novalidate>
+        <!-- Full Name -->
+        <div class="field-group" data-field="fullName">
+          <label for="fullName">
+            Full Name <span class="required-star" aria-hidden="true">*</span>
+          </label>
+          <input
+            type="text"
+            id="fullName"
+            name="fullName"
+            autocomplete="name"
+            placeholder="e.g., Ananya Sharma"
+            required
+            aria-required="true"
+            aria-describedby="fullName-error"
+          >
+          <p id="fullName-error" class="field-error" aria-live="polite"></p>
+        </div>
+
+        <!-- Email & Phone Row -->
+        <div class="field-row">
+          <div class="field-group" data-field="email">
+            <label for="email">
+              College or Personal Email <span class="required-star" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              autocomplete="email"
+              placeholder="e.g., ananya@college.edu"
+              required
+              aria-required="true"
+              aria-describedby="email-hint email-error"
+            >
+            <p id="email-hint" class="field-hint">Format: name@domain.com</p>
+            <p id="email-error" class="field-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field-group" data-field="phone">
+            <label for="phone">
+              Phone Number <span class="required-star" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              autocomplete="tel"
+              inputmode="numeric"
+              placeholder="10-digit mobile number"
+              required
+              aria-required="true"
+              aria-describedby="phone-hint phone-error"
+            >
+            <p id="phone-hint" class="field-hint">Enter exactly 10 digits (e.g., 9876543210)</p>
+            <p id="phone-error" class="field-error" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <!-- Year of Study -->
+        <div class="field-group" data-field="yearOfStudy">
+          <label for="yearOfStudy">
+            Year of Study <span class="required-star" aria-hidden="true">*</span>
+          </label>
+          <select
+            id="yearOfStudy"
+            name="yearOfStudy"
+            required
+            aria-required="true"
+            aria-describedby="yearOfStudy-error"
+          >
+            <option value="">-- Select your current year --</option>
+            <option value="1st Year">1st Year (Freshman)</option>
+            <option value="2nd Year">2nd Year (Sophomore)</option>
+            <option value="3rd Year">3rd Year (Junior)</option>
+            <option value="4th Year">4th Year (Senior)</option>
+            <option value="Postgraduate">Postgraduate / Masters</option>
+          </select>
+          <p id="yearOfStudy-error" class="field-error" aria-live="polite"></p>
+        </div>
+
+        <!-- Workshop Choice (Radio Buttons) -->
+        <fieldset class="field-group" data-field="workshop" aria-describedby="workshop-error">
+          <legend>
+            Workshop Choice <span class="required-star" aria-hidden="true">*</span>
+          </legend>
+          <p class="field-hint">Pick one afternoon hands-on track (2:00 PM &ndash; 5:00 PM).</p>
+
+          <div class="radio-grid">
+            <label class="radio-card" for="ws-web">
+              <input type="radio" id="ws-web" name="workshop" value="Modern Web &amp; Accessibility" required>
+              <span class="radio-content">
+                <span class="radio-title">Modern Web &amp; Accessibility</span>
+                <span class="radio-desc">Semantic HTML, CSS Grid, and keyboard-first UI</span>
+              </span>
+            </label>
+
+            <label class="radio-card" for="ws-ai">
+              <input type="radio" id="ws-ai" name="workshop" value="Applied AI &amp; Prompt Engineering">
+              <span class="radio-content">
+                <span class="radio-title">Applied AI &amp; Prompt Engineering</span>
+                <span class="radio-desc">Building practical student tools with LLM APIs</span>
+              </span>
+            </label>
+
+            <label class="radio-card" for="ws-ui">
+              <input type="radio" id="ws-ui" name="workshop" value="UI/UX Systems &amp; Prototyping">
+              <span class="radio-content">
+                <span class="radio-title">UI/UX Systems &amp; Prototyping</span>
+                <span class="radio-desc">Design tokens, contrast, and rapid wireframing</span>
+              </span>
+            </label>
+
+            <label class="radio-card" for="ws-sec">
+              <input type="radio" id="ws-sec" name="workshop" value="Web Security Fundamentals">
+              <span class="radio-content">
+                <span class="radio-title">Web Security Fundamentals</span>
+                <span class="radio-desc">XSS prevention, auth basics, and safe APIs</span>
+              </span>
+            </label>
+          </div>
+          <p id="workshop-error" class="field-error" aria-live="polite"></p>
+        </fieldset>
+
+        <!-- Terms Checkbox -->
+        <div class="field-group checkbox-group" data-field="terms">
+          <label class="checkbox-label" for="terms">
+            <input
+              type="checkbox"
+              id="terms"
+              name="terms"
+              required
+              aria-required="true"
+              aria-describedby="terms-error"
+            >
+            <span>
+              I agree to the Nexus &apos;26 Event Code of Conduct and confirm my registration details are accurate.
+              <span class="required-star" aria-hidden="true">*</span>
+            </span>
+          </label>
+          <p id="terms-error" class="field-error" aria-live="polite"></p>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Complete Registration</button>
+          <button type="reset" id="reset-btn" class="btn btn-secondary">Clear Form</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Confirmation Summary Card (shown after valid submit) -->
+    <section id="confirmation-section" class="card confirmation-card" aria-labelledby="confirmation-heading" hidden>
+      <div class="success-banner" role="status" aria-live="polite">
+        <svg class="status-icon success-icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+          <path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+        </svg>
+        <div>
+          <p class="success-kicker">Confirmed</p>
+          <h2 id="confirmation-heading" tabindex="-1">You&apos;re registered for Nexus &apos;26!</h2>
+        </div>
+      </div>
+
+      <p class="confirmation-intro">
+        Your pass has been generated below. No page reload occurred &mdash; please keep your Registration ID for check-in.
+      </p>
+
+      <dl class="summary-list">
+        <div class="summary-item">
+          <dt>Registration ID</dt>
+          <dd id="summary-id" class="mono-id"></dd>
+        </div>
+        <div class="summary-item">
+          <dt>Attendee Name</dt>
+          <dd id="summary-name"></dd>
+        </div>
+        <div class="summary-item">
+          <dt>Email Address</dt>
+          <dd id="summary-email"></dd>
+        </div>
+        <div class="summary-item">
+          <dt>Phone Number</dt>
+          <dd id="summary-phone"></dd>
+        </div>
+        <div class="summary-item">
+          <dt>Year of Study</dt>
+          <dd id="summary-year"></dd>
+        </div>
+        <div class="summary-item">
+          <dt>Selected Workshop</dt>
+          <dd id="summary-workshop"></dd>
+        </div>
+      </dl>
+
+      <div class="form-actions">
+        <button type="button" id="register-another-btn" class="btn btn-primary">Register Another Attendee</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <div class="container">
+      <p>Nexus &apos;26 Student Organizing Committee &bull; Accessible Form Demo</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
